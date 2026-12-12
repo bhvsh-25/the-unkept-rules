@@ -1,0 +1,1645 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050505">
+<title>The Unkept Rules — The Keyhole Archive &amp; Survival Shift</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050505;
+  --surface:#0e0d0f;
+  --surface2:#161418;
+  --border:#262228;
+  --paper:#f2efe9;
+  --muted:#8d8884;
+  --red:#e50914;
+  --red-glow:rgba(229,9,20,.45);
+  --yellow:#f5c518;
+  --green:#22c55e;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --body:"Inter",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{
+  background:var(--bg);
+  color:var(--paper);
+  font-family:var(--body);
+  font-size:15px;
+  line-height:1.6;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:none;user-select:none;-webkit-user-select:none}
+img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+
+.scanlines{
+  position:fixed;inset:0;pointer-events:none;z-index:40;opacity:.32;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 1px,transparent 1px 3px);
+}
+.vignette{
+  position:fixed;inset:0;pointer-events:none;z-index:39;
+  background:radial-gradient(circle at 50% 35%,transparent 48%,rgba(0,0,0,.78) 100%);
+}
+
+/* Header */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  background:rgba(5,5,5,.9);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+}
+.topbar-inner{
+  max-width:1160px;margin:0 auto;padding:12px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-name{
+  font-family:var(--display);font-weight:900;font-size:24px;letter-spacing:.06em;text-transform:uppercase;line-height:1;
+}
+.brand-name span{color:var(--red)}
+.nav-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nav-tab{
+  font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+  padding:8px 14px;border-radius:6px;border:1px solid var(--border);color:var(--muted);
+  transition:all .18s ease;
+}
+.nav-tab:hover{color:var(--paper);border-color:#443d46}
+.nav-tab.active{color:var(--paper);background:rgba(229,9,20,.14);border-color:var(--red);box-shadow:0 0 14px rgba(229,9,20,.2)}
+.sound-btn{
+  font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  padding:8px 12px;border-radius:6px;border:1px solid var(--border);color:var(--muted);
+  display:inline-flex;align-items:center;gap:6px;transition:all .18s ease;
+}
+.sound-btn.on{color:var(--red);border-color:rgba(229,9,20,.65);background:rgba(229,9,20,.14);box-shadow:0 0 16px rgba(229,9,20,.25)}
+
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.view{display:none;position:relative;z-index:10}
+.view.active{display:block}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 20px;border-radius:8px;font-weight:600;font-size:14px;
+  transition:transform .14s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease;
+}
+.btn:active{transform:scale(.97)}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 0 24px var(--red-glow)}
+.btn-red:hover{background:#ff1722;box-shadow:0 0 32px rgba(229,9,20,.65)}
+.btn-ghost{background:var(--surface2);border:1px solid var(--border);color:var(--paper)}
+.btn-ghost:hover{border-color:var(--paper);background:#1d1a20}
+.btn-yellow{background:rgba(245,197,24,.12);border:1px solid rgba(245,197,24,.55);color:var(--yellow)}
+.btn-yellow:hover{background:rgba(245,197,24,.22)}
+
+/* Hero */
+.hero{
+  padding:44px 0 36px;
+  display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center;
+  border-bottom:1px solid var(--border);
+}
+@media (max-width:860px){.hero{grid-template-columns:1fr;text-align:center}}
+.pill{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  padding:5px 11px;border-radius:999px;border:1px solid rgba(229,9,20,.45);
+  background:rgba(229,9,20,.1);color:#ff6b72;margin-bottom:14px;
+}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red);animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{
+  font-family:var(--display);font-weight:900;font-size:clamp(48px,7vw,82px);
+  line-height:.94;letter-spacing:.03em;text-transform:uppercase;margin-bottom:14px;
+}
+.hero h1 span{color:var(--red)}
+.hero-sub{color:#c9c4be;font-size:16px;max-width:560px;margin-bottom:22px}
+@media (max-width:860px){.hero-sub{margin-inline:auto}}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+@media (max-width:860px){.hero-actions{justify-content:center}}
+
+.clock-bar{
+  display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:10px 14px;border-radius:8px;background:var(--surface);border:1px solid var(--border);
+  font-family:var(--mono);font-size:12px;
+}
+.clock-time{color:var(--paper);font-weight:600;font-size:14px}
+.clock-status{padding:3px 8px;border-radius:4px;font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.clock-status.safe{background:rgba(34,197,94,.12);color:#4ade80;border:1px solid rgba(34,197,94,.3)}
+.clock-status.danger{background:rgba(229,9,20,.2);color:#ff555e;border:1px solid var(--red);animation:pulse 1s infinite}
+
+.keyhole-stage{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:24px;border-radius:16px;background:radial-gradient(circle at 50% 50%,#17080a 0%,#080709 70%);
+  border:1px solid #2b181b;position:relative;overflow:hidden;min-height:270px;
+}
+.keyhole-caption{
+  margin-top:12px;font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;
+}
+
+.sec{padding:44px 0;border-bottom:1px solid var(--border)}
+.sec-head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px;
+}
+.sec-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:4px}
+.sec-title{font-family:var(--display);font-weight:900;font-size:clamp(32px,4.5vw,46px);line-height:1;letter-spacing:.04em;text-transform:uppercase}
+
+.vault-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.search-input{
+  background:var(--surface);border:1px solid var(--border);color:var(--paper);
+  padding:9px 13px;border-radius:8px;font-size:13px;min-width:210px;
+}
+.search-input:focus{outline:none;border-color:var(--red)}
+.sync-pill{
+  font-family:var(--mono);font-size:11px;padding:7px 11px;border-radius:6px;
+  background:var(--surface);border:1px solid var(--border);color:var(--muted);
+  display:inline-flex;align-items:center;gap:6px;
+}
+.sync-pill.live{color:#4ade80;border-color:rgba(34,197,94,.35)}
+.video-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:18px}
+.vcard{
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .16s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.vcard:hover{transform:translateY(-3px);border-color:var(--red);box-shadow:0 10px 28px rgba(229,9,20,.16)}
+.vthumb{position:relative;aspect-ratio:16/9;background:#09090b;overflow:hidden}
+.vthumb img{width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
+.vcard:hover .vthumb img{transform:scale(1.04)}
+.vbadge{
+  position:absolute;top:8px;left:8px;z-index:2;font-family:var(--mono);font-size:10px;font-weight:600;
+  padding:3px 7px;border-radius:4px;background:var(--red);color:#fff;letter-spacing:.08em;text-transform:uppercase;
+}
+.vdur{
+  position:absolute;bottom:8px;right:8px;z-index:2;font-family:var(--mono);font-size:11px;
+  padding:2px 6px;border-radius:4px;background:rgba(5,5,5,.86);color:var(--paper);border:1px solid rgba(255,255,255,.12);
+}
+.vbody{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.vtitle{font-weight:600;font-size:14px;line-height:1.4;color:var(--paper)}
+.vmeta{margin-top:auto;display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--muted)}
+
+.gateway{
+  background:linear-gradient(135deg,#14080a 0%,#0b0a0d 55%,#13100a 100%);
+  border:1px solid #38181d;border-radius:16px;padding:28px;
+  display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;
+}
+@media (max-width:820px){.gateway{grid-template-columns:1fr}}
+.gateway-tags{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}
+.gtag{
+  font-family:var(--mono);font-size:11px;padding:4px 9px;border-radius:5px;
+  background:rgba(255,255,255,.04);border:1px solid var(--border);color:#cfc9c2;
+}
+.gateway-preview{
+  background:#050505;border:1px solid var(--border);border-radius:12px;padding:16px;
+  font-family:var(--mono);font-size:12px;
+}
+.gp-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #242026;color:#bcb7b1}
+.gp-row:last-child{border-bottom:none}
+.gp-row strong{color:var(--yellow)}
+
+.rules-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.rcard{
+  text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:14px 16px;transition:all .18s ease;position:relative;
+}
+.rcard:hover{border-color:#4b434f;background:var(--surface2)}
+.rcard.read{border-color:rgba(245,197,24,.45)}
+.rcard.rule8{border-color:rgba(229,9,20,.45);background:linear-gradient(180deg,rgba(229,9,20,.1),var(--surface))}
+.rnum{font-family:var(--mono);font-size:11px;color:var(--red);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.rhead{font-family:var(--display);font-size:24px;letter-spacing:.04em;text-transform:uppercase;line-height:1.05}
+.rnote{margin-top:8px;font-size:13px;color:#b8b2ac;display:none}
+.rcard.open .rnote{display:block}
+.rprogress{font-family:var(--mono);font-size:12px;color:var(--yellow)}
+
+.faq-list{display:grid;gap:10px;max-width:780px}
+details.faq{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+details.faq summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.faq summary::after{content:"+";font-family:var(--mono);color:var(--red);font-size:18px}
+details.faq[open] summary::after{content:"−"}
+details.faq p{margin-top:10px;font-size:14px;color:#bdb7b0}
+.site-footer{padding:28px 0 44px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* ================= REAL-TIME ROOM HORROR GAME (/play) ================= */
+.game-shell{max-width:1060px;margin:0 auto;padding:16px 20px 44px}
+.game-hud{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:10px;
+  font-family:var(--mono);font-size:12px;
+}
+.hud-group{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.meter-wrap{display:inline-flex;align-items:center;gap:6px}
+.meter-bar{width:76px;height:8px;background:#1e1b20;border-radius:4px;overflow:hidden;border:1px solid #302b33}
+.meter-fill{height:100%;width:100%;background:var(--green);transition:width .1s linear,background .2s}
+.meter-fill.warn{background:var(--yellow)}
+.meter-fill.crit{background:var(--red)}
+
+.stage-wrap{
+  position:relative;width:100%;aspect-ratio:16/9;background:#030304;
+  border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:10px;
+  touch-action:none;
+}
+#gameCanvas{width:100%;height:100%;display:block;cursor:crosshair}
+
+.overlay{
+  position:absolute;inset:0;z-index:12;
+  background:rgba(5,5,5,.92);backdrop-filter:blur(6px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:20px;text-align:center;overflow-y:auto;
+}
+.overlay.hidden{display:none}
+.overlay h2{
+  font-family:var(--display);font-weight:900;font-size:clamp(32px,5vw,56px);
+  letter-spacing:.05em;text-transform:uppercase;line-height:1;margin-bottom:8px;
+}
+.overlay h2 span{color:var(--red)}
+.case-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;
+  width:100%;max-width:820px;margin:14px 0;
+}
+.case-btn{
+  text-align:left;padding:13px;border-radius:10px;background:var(--surface2);
+  border:1px solid var(--border);transition:all .15s ease;display:flex;flex-direction:column;gap:5px;
+}
+.case-btn:hover{border-color:var(--red);background:#1b1518;transform:translateY(-2px)}
+.case-btn.cleared{border-color:rgba(34,197,94,.55)}
+.case-code{font-family:var(--mono);font-size:10px;color:var(--red);letter-spacing:.08em;text-transform:uppercase}
+.case-name{font-weight:700;font-size:14px;color:var(--paper);line-height:1.2}
+.case-desc{font-size:12px;color:#9f9a94;line-height:1.35}
+.case-stat{font-family:var(--mono);font-size:10px;color:var(--yellow);margin-top:auto;padding-top:4px}
+
+.clipboard{
+  position:absolute;top:12px;right:12px;bottom:12px;width:min(340px,92%);z-index:15;
+  background:#111013;border:1px solid #3c343d;border-radius:10px;padding:16px;
+  overflow-y:auto;text-align:left;box-shadow:0 16px 40px rgba(0,0,0,.9);
+}
+.clipboard.hidden{display:none}
+.clipboard h3{font-family:var(--display);font-size:26px;letter-spacing:.05em;text-transform:uppercase;color:var(--yellow);margin-bottom:8px}
+.clipboard ul{padding-left:18px;display:grid;gap:8px;font-size:13px;color:#ded9d2}
+
+/* Live Tactical Room Deck (NO QUIZ BUTTONS!) */
+.alert-strip{
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:10px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:12px;
+}
+.alert-strip.danger{border-color:var(--red);background:rgba(229,9,20,.12)}
+.deck-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:740px){.deck-grid{grid-template-columns:repeat(2,1fr)}}
+.deck-btn{
+  padding:13px 12px;border-radius:10px;background:var(--surface2);border:1px solid var(--border);
+  display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;
+  transition:all .12s ease;position:relative;
+}
+.deck-btn:hover:not(:disabled){border-color:var(--paper);background:#1f1c22}
+.deck-btn.active-mode{border-color:var(--yellow);background:rgba(245,197,24,.14);box-shadow:0 0 18px rgba(245,197,24,.18)}
+.deck-btn.urgent{border-color:var(--red);background:rgba(229,9,20,.18);animation:pulse .7s infinite}
+.deck-btn:disabled{opacity:.4;cursor:not-allowed}
+.deck-top{display:flex;align-items:center;justify-content:space-between;width:100%}
+.deck-key{
+  font-family:var(--mono);font-size:11px;padding:2px 6px;border-radius:4px;
+  background:#08080a;border:1px solid var(--border);color:var(--yellow);
+}
+.deck-name{font-family:var(--display);font-size:21px;letter-spacing:.04em;text-transform:uppercase;line-height:1.05}
+.deck-sub{font-family:var(--mono);font-size:11px;color:var(--muted)}
+
+.toast{
+  position:fixed;bottom:18px;right:18px;z-index:80;
+  background:#151218;border:1px solid var(--red);color:var(--paper);
+  padding:10px 14px;border-radius:8px;font-family:var(--mono);font-size:12px;
+  box-shadow:0 8px 28px rgba(0,0,0,.7);opacity:0;transform:translateY(10px);
+  pointer-events:none;transition:all .22s ease;
+}
+.toast.show{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+<div class="scanlines"></div>
+<div class="vignette"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="#hub" class="brand" id="brandHomeBtn" aria-label="The Unkept Rules Home">
+      <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="28" fill="#050505" stroke="#e50914" stroke-width="4"/>
+        <path d="M32 15a11 11 0 0 0-5.4 20.5L23.5 50h17l-3.1-14.5A11 11 0 0 0 32 15z" fill="#f2efe9"/>
+        <path d="M25.2 26c2.1-3.1 4.4-4.4 6.8-4.4s4.7 1.3 6.8 4.4c-2.1 3.1-4.4 4.4-6.8 4.4s-4.7-1.3-6.8-4.4z" fill="#050505"/>
+        <circle cx="32" cy="26" r="2.6" fill="#e50914"/>
+      </svg>
+      <div class="brand-name">The Unkept <span>Rules</span></div>
+    </a>
+
+    <nav class="nav-group" aria-label="Primary Navigation">
+      <button class="nav-tab active" id="tabHub" type="button">Archive Hub</button>
+      <button class="nav-tab" id="tabPlay" type="button">Play: Keyhole Shift</button>
+      <button class="sound-btn" id="soundToggle" type="button" aria-pressed="false">
+        <span id="soundDot">●</span> <span id="soundLabel">Horror Audio Off</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- ==================== PAGE 1: ARCHIVE HUB ==================== -->
+<main class="view active" id="viewHub">
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <div class="pill"><span class="dot"></span> Official Archive · @theunkeptrules</div>
+        <h1>Animated Horror,<br>Told As <span>Rules.</span></h1>
+        <p class="hero-sub">
+          Ordinary people, pets, and devices doing one wrong thing at 3:00 AM. Every new video uploaded to YouTube syncs straight into this archive—and into the live room survival game.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-red" id="heroPlayBtn" type="button">Play The Keyhole Shift →</button>
+          <a class="btn btn-ghost" href="https://www.youtube.com/@theunkeptrules?sub_confirmation=1" target="_blank" rel="noopener">
+            Rule 8: Subscribe Before 3 AM
+          </a>
+        </div>
+        <div class="clock-bar" aria-live="polite">
+          <span>LOCAL CLOCK: <strong class="clock-time" id="localClock">--:--:--</strong></span>
+          <span class="clock-status safe" id="clockStatus">SAFE HOURS</span>
+          <span id="clockCountdown" style="color:var(--muted)">Next 3:00 AM window...</span>
+        </div>
+      </div>
+
+      <div class="keyhole-stage" id="keyholeStage">
+        <svg id="heroKeyhole" width="190" height="190" viewBox="0 0 180 180" aria-label="Watching keyhole emblem">
+          <defs>
+            <filter id="redGlow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="5" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <circle cx="90" cy="90" r="76" fill="#070608" stroke="#e50914" stroke-width="6" filter="url(#redGlow)"/>
+          <circle cx="90" cy="90" r="64" fill="none" stroke="rgba(229,9,20,.32)" stroke-width="1.5" stroke-dasharray="4 6"/>
+          <path d="M90 36c-17 0-30 13-30 30 0 11 5.8 20.8 14.6 26L66 140h48l-8.6-48C114.2 86.8 120 77 120 66c0-17-13-30-30-30z" fill="#f2efe9"/>
+          <g id="keyholeEyeGroup">
+            <path d="M69 66c6-9.5 13-13.5 21-13.5S105 56.5 111 66c-6 9.5-13 13.5-21 13.5S75 75.5 69 66z" fill="#050505"/>
+            <circle id="keyholePupil" cx="90" cy="66" r="8" fill="#e50914" filter="url(#redGlow)"/>
+            <circle id="keyholeGlint" cx="92.5" cy="63.5" r="2.2" fill="#f2efe9"/>
+          </g>
+        </svg>
+        <div class="keyhole-caption" id="keyholeCaption">Turn on Horror Audio · Move cursor to test the lock</div>
+      </div>
+    </section>
+
+    <section class="sec" id="vault">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Auto-Synced YouTube Feed</div>
+          <h2 class="sec-title">Recorded Case Files</h2>
+        </div>
+        <div class="vault-controls">
+          <input class="search-input" id="videoSearch" type="search" placeholder="Search case files..." aria-label="Search videos">
+          <span class="sync-pill" id="syncBadge">● Syncing YouTube...</span>
+          <button class="btn btn-ghost" id="refreshFeedBtn" type="button" style="padding:8px 12px;font-size:12px">Refresh Feed</button>
+        </div>
+      </div>
+      <div class="video-grid" id="videoGrid"></div>
+    </section>
+
+    <section class="sec" id="game-gateway">
+      <div class="gateway">
+        <div>
+          <div class="sec-kicker">2nd Site · Real-Time Room Survival Horror</div>
+          <h2 class="sec-title">The Keyhole Shift</h2>
+          <p style="color:#c8c3bd;margin-top:8px">
+            <strong>Zero quiz questions. Pure 3:00 AM survival.</strong> You are trapped in your dark room until 6:00 AM. Peep through the <strong>Keyhole</strong> when it knocks, monitor <strong>Floor 0 &amp; Living Room CCTV</strong>, keep your <strong>Phone Screen Lit</strong> so it never becomes a black mirror, and <strong>Hold Your Breath</strong> when red eyes drop from the ceiling.
+          </p>
+          <div class="gateway-tags">
+            <span class="gtag">Live Keyhole Peep</span>
+            <span class="gtag">Floor 0 &amp; Dog CCTV</span>
+            <span class="gtag">Phone Black-Mirror</span>
+            <span class="gtag">Hold-Breath Stealth</span>
+            <span class="gtag">Stereo Horror Audio</span>
+          </div>
+          <button class="btn btn-red" id="gatewayPlayBtn" type="button">Enter Your Room (/play) →</button>
+        </div>
+        <div class="gateway-preview">
+          <div class="gp-row"><span>SHIFT WINDOW</span><strong>3:00 AM – 6:00 AM</strong></div>
+          <div class="gp-row"><span>NIGHTS SURVIVED</span><strong id="hubClearedCount">0 / 3</strong></div>
+          <div class="gp-row"><span>ENDLESS BEST TIME</span><strong id="hubBestEndless">0s</strong></div>
+          <div class="gp-row"><span>SHAREABLE REWARD</span><strong>PNG Survival Card</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="rules-board">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Channel Protocol</div>
+          <h2 class="sec-title">The 8 Unkept Rules</h2>
+        </div>
+        <div class="rprogress" id="ruleReadProgress">Tap any rule to inspect · 0 / 7 checked</div>
+      </div>
+      <div class="rules-grid" id="rulesGrid"></div>
+    </section>
+
+    <section class="sec" id="faq">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Dossier Notes</div>
+          <h2 class="sec-title">Before You Close The Page</h2>
+        </div>
+        <a class="btn btn-yellow" href="https://www.youtube.com/@theunkeptrules/videos" target="_blank" rel="noopener">
+          Drop Your 3 AM Story in YouTube Comments →
+        </a>
+      </div>
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>How do new YouTube videos appear here automatically?</summary>
+          <p>This site reads the official YouTube RSS feed for <code>@theunkeptrules</code> (Channel ID <code>UCWQzGmOhuBITxVihQcLMYsA</code>). Whenever you publish a new video on YouTube, it automatically appears at the top of Recorded Case Files with its thumbnail and watch link.</p>
+        </details>
+        <details class="faq">
+          <summary>How do I survive The Keyhole Shift?</summary>
+          <p>Listen with headphones and watch your room directly on screen: keep your phone lit, brace the door when red eyes are at the keyhole, cut the CCTV feed if Floor 0 or the Chair Dog locks onto you, and hold your breath whenever red eyes appear inside your room.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div>© The Unkept Rules · Animated Horror, Told As Rules</div>
+      <div style="display:flex;gap:16px">
+        <a href="https://www.youtube.com/@theunkeptrules" target="_blank" rel="noopener">YouTube Channel</a>
+        <a href="https://www.youtube.com/@theunkeptrules?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
+      </div>
+    </footer>
+  </div>
+</main>
+
+<!-- ==================== PAGE 2: REAL-TIME ROOM SURVIVAL GAME (/play) ==================== -->
+<main class="view" id="viewPlay">
+  <div class="game-shell">
+    <div class="game-hud">
+      <div class="hud-group">
+        <button class="btn btn-ghost" id="backToCasesBtn" type="button" style="padding:6px 10px;font-size:11px">← Nights</button>
+        <span id="hudNightLabel" style="color:var(--red);font-weight:600">NIGHT 1</span>
+        <span id="hudClock" style="color:var(--paper);font-weight:600">3:00 AM</span>
+      </div>
+      <div class="hud-group">
+        <span class="meter-wrap">PHONE LIT <span class="meter-bar"><span class="meter-fill" id="phoneBar"></span></span></span>
+        <span class="meter-wrap">BREATH <span class="meter-bar"><span class="meter-fill" id="breathBar"></span></span></span>
+        <span id="hudSurvived" style="color:var(--yellow)">THREATS REPELLED: 0</span>
+        <button class="btn btn-yellow" id="toggleRulesBtn" type="button" style="padding:6px 10px;font-size:11px">Rules [R]</button>
+      </div>
+    </div>
+
+    <div class="stage-wrap">
+      <canvas id="gameCanvas"></canvas>
+
+      <aside class="clipboard hidden" id="ruleClipboard" aria-label="Survival Field Rules">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <h3 style="margin:0">ROOM RULES</h3>
+          <button class="btn btn-ghost" id="closeClipBtn" type="button" style="padding:4px 8px;font-size:11px">Close [R]</button>
+        </div>
+        <ul>
+          <li><strong>FRONT DOOR (Key 1):</strong> When you hear 3 knocks, click the Door/Keyhole to PEEP. If glowing red eyes are outside, click <strong>BRACE LOCK</strong> until they leave.</li>
+          <li><strong>CCTV MONITOR (Key 2):</strong> Check Floor 0 Elevator &amp; Living Room Chair. If the Elevator Door opens on Floor 0 or the Dog stares straight into the camera, <strong>CUT FEED</strong> immediately.</li>
+          <li><strong>NIGHTSTAND PHONE (Key 3):</strong> Never let the screen dim to 0% (black mirror). Tap the phone to keep it lit. If the <strong>GREEN CAMERA DOT</strong> turns on, tap it to tilt the lens away.</li>
+          <li><strong>CEILING BREACH (Hold SPACE / Key 4):</strong> If the room goes silent and red eyes drop from the ceiling corner, <strong>HOLD BREATH</strong> completely still until it vanishes.</li>
+        </ul>
+      </aside>
+
+      <!-- Night Select Overlay -->
+      <div class="overlay" id="menuOverlay">
+        <div class="pill"><span class="dot"></span> Real-Time Room Survival · Headphones Recommended</div>
+        <h2>The Keyhole <span>Shift</span></h2>
+        <p style="max-width:580px;color:#c7c2bc;font-size:14px">
+          No questions. No multiple choice. Click objects directly inside your dark room—or use keys <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> and hold <kbd>SPACE</kbd>—to survive from <strong>3:00 AM to 6:00 AM</strong>.
+        </p>
+        <div class="case-grid" id="caseGrid"></div>
+      </div>
+
+      <!-- Result Overlay -->
+      <div class="overlay hidden" id="resultOverlay">
+        <div class="pill" id="resPill"><span class="dot"></span> SHIFT REPORT</div>
+        <h2 id="resTitle">6:00 AM · <span>SURVIVED</span></h2>
+        <p id="resSummary" style="max-width:520px;color:#cfc9c2;font-size:14px;margin-bottom:16px"></p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+          <button class="btn btn-red" id="retryBtn" type="button">Play Again</button>
+          <button class="btn btn-yellow" id="downloadCardBtn" type="button">Download Survival Card (PNG)</button>
+          <a class="btn btn-ghost" id="watchVideoBtn" href="https://www.youtube.com/@theunkeptrules" target="_blank" rel="noopener">Watch Episode on YouTube ↗</a>
+          <button class="btn btn-ghost" id="menuReturnBtn" type="button">Select Night</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert-strip" id="alertStrip" aria-live="polite">
+      <span id="alertText">TIP: Click the Door, CCTV Monitor, or Phone directly on screen—or use the room deck below.</span>
+      <span id="alertHint" style="color:var(--yellow)">HEADPHONES + SOUND ON = BEST EXPERIENCE</span>
+    </div>
+
+    <div class="deck-grid">
+      <button class="deck-btn" id="btnDoor" type="button">
+        <div class="deck-top"><span class="deck-name" id="btnDoorTitle">Peep Keyhole</span><span class="deck-key">1</span></div>
+        <span class="deck-sub" id="btnDoorSub">Check hallway / Brace lock</span>
+      </button>
+      <button class="deck-btn" id="btnCctv" type="button">
+        <div class="deck-top"><span class="deck-name" id="btnCctvTitle">CCTV Monitor</span><span class="deck-key">2</span></div>
+        <span class="deck-sub" id="btnCctvSub">Floor 0 &amp; Chair Cam</span>
+      </button>
+      <button class="deck-btn" id="btnPhone" type="button">
+        <div class="deck-top"><span class="deck-name" id="btnPhoneTitle">Wake Phone</span><span class="deck-key">3</span></div>
+        <span class="deck-sub" id="btnPhoneSub">Keep screen lit / Tilt lens</span>
+      </button>
+      <button class="deck-btn" id="btnBreath" type="button">
+        <div class="deck-top"><span class="deck-name" id="btnBreathTitle">Hold Breath</span><span class="deck-key">SPACE</span></div>
+        <span class="deck-sub" id="btnBreathSub">Hold still when watched</span>
+      </button>
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= CHANNEL CONFIG & SEED VIDEOS ================= */
+const CHANNEL_ID = 'UCWQzGmOhuBITxVihQcLMYsA';
+const CHANNEL_URL = 'https://www.youtube.com/@theunkeptrules';
+const RSS_URL = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`;
+const RSS2JSON_URL = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(RSS_URL)}`;
+
+const SEED_VIDEOS = [
+  { id:'fPymeJJKPVM', title:"If Your GPS Shows You're at the North Pole… TRUST THE VOICE", duration:'8:11', published:'Recent Upload', thumbnail:'https://i.ytimg.com/vi/fPymeJJKPVM/hqdefault.jpg', url:'https://www.youtube.com/watch?v=fPymeJJKPVM' },
+  { id:'6SSU4Z9qMVQ', title:"If Your Dog Sits in Your Chair at 3 AM… DON'T CALL HIM", duration:'12:34', published:'Recent Upload', thumbnail:'https://i.ytimg.com/vi/6SSU4Z9qMVQ/hqdefault.jpg', url:'https://www.youtube.com/watch?v=6SSU4Z9qMVQ' },
+  { id:'HzHxjj016XQ', title:"If Your Elevator Stops on Floor 0… DON'T STEP OUT", duration:'14:18', published:'Recent Upload', thumbnail:'https://i.ytimg.com/vi/HzHxjj016XQ/hqdefault.jpg', url:'https://www.youtube.com/watch?v=HzHxjj016XQ' },
+  { id:'gun32nDTBKg', title:"If Your Phone Shows You Sleeping 1 Min Ago… DON'T LOCK IT", duration:'9:48', published:'Recent Upload', thumbnail:'https://i.ytimg.com/vi/gun32nDTBKg/hqdefault.jpg', url:'https://www.youtube.com/watch?v=gun32nDTBKg' }
+];
+
+const BANNER_RULES = [
+  { num:1, title:"DON'T ANSWER THE DOOR", note:"If someone says goodnight twice at 3:00 AM, check the keyhole—never turn the handle." },
+  { num:2, title:"DON'T LOCK THE SCREEN", note:"Locking your phone turns the glass into a black mirror. Keep the screen lit until sunrise." },
+  { num:3, title:"TRUST THE VOICE", note:"When your GPS drops your blue dot at 90° North, the voice on the line isn't what you should fear." },
+  { num:4, title:"KEEP IT ON", note:"Never peel off the second band-aid or shut off the dim room lamp before 6:00 AM." },
+  { num:5, title:"DON'T LOOK BACK", note:"If the elevator stops on Floor 0, keep your eyes off the back mirror and never step out." },
+  { num:6, title:"STAY QUIET", note:"Never call your dog's name if he is sitting upright in your chair staring at the front door." },
+  { num:7, title:"DON'T OPEN IT", note:"Three polite knocks at 3:00 AM are never a neighbor. Brace the deadbolt until it leaves." },
+  { num:8, title:"SUBSCRIBE BEFORE 3 AM.", note:"LOCKED: Inspect at least 3 rules above to unseal Rule 8.", isRule8:true }
+];
+
+const STORE_KEY = 'unkept_rules_room_v2';
+function loadSave(){
+  try{ const r = localStorage.getItem(STORE_KEY); return r ? JSON.parse(r) : { cleared:[], bestEndless:0 }; }
+  catch(e){ return { cleared:[], bestEndless:0 }; }
+}
+function writeSave(d){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(d)); }catch(e){} }
+let saveState = loadSave();
+
+/* ================= CINEMA-GRADE HORROR WEB AUDIO ENGINE ================= */
+let actx = null, masterGain = null, soundOn = false;
+let ambNodes = [], ambTimer = null, noiseBuf = null;
+
+function buildNoiseBuffer(ctx){
+  const len = ctx.sampleRate * 3;
+  const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+  const d = buf.getChannelData(0);
+  let last = 0;
+  for(let i = 0; i < len; i++){
+    const white = Math.random() * 2 - 1;
+    // Pink/brownish eerie tape hiss
+    last = (last + 0.04 * white) / 1.04;
+    d[i] = last * 2.8 + white * 0.12;
+  }
+  return buf;
+}
+
+function initAudio(){
+  if(!actx){
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if(!Ctx) return false;
+    actx = new Ctx();
+    masterGain = actx.createGain();
+    masterGain.gain.value = 0.85;
+    const comp = actx.createDynamicsCompressor();
+    comp.threshold.value = -14; comp.ratio.value = 6;
+    masterGain.connect(comp);
+    comp.connect(actx.destination);
+    noiseBuf = buildNoiseBuffer(actx);
+  }
+  if(actx.state === 'suspended') actx.resume();
+  return true;
+}
+
+function panOutput(panVal){
+  if(actx.createStereoPanner){
+    const p = actx.createStereoPanner();
+    p.pan.value = Math.max(-1, Math.min(1, panVal || 0));
+    p.connect(masterGain);
+    return p;
+  }
+  return masterGain;
+}
+
+function startHorrorBed(){
+  stopHorrorBed();
+  if(!actx) return;
+  const now = actx.currentTime;
+
+  // 1) Binaural Sub-Bass Rumble (38 Hz + 39.4 Hz creating eerie slow pressure pulse)
+  [38, 39.4, 76.2].forEach((freq, idx) => {
+    const o = actx.createOscillator();
+    const g = actx.createGain();
+    const f = actx.createBiquadFilter();
+    o.type = idx === 2 ? 'triangle' : 'sine';
+    o.frequency.value = freq;
+    f.type = 'lowpass'; f.frequency.value = 110;
+    g.gain.setValueAtTime(0.001, now);
+    g.gain.exponentialRampToValueAtTime(idx === 2 ? 0.035 : 0.11, now + 1.4);
+    o.connect(f); f.connect(g); g.connect(panOutput(idx === 0 ? -0.35 : idx === 1 ? 0.35 : 0));
+    o.start(now);
+    ambNodes.push(o, g, f);
+  });
+
+  // 2) Ghostly Wind / Analog Tape Room Tone with slow LFO filter sweep
+  const src = actx.createBufferSource();
+  src.buffer = noiseBuf; src.loop = true;
+  const bp = actx.createBiquadFilter();
+  bp.type = 'bandpass'; bp.frequency.value = 280; bp.Q.value = 2.6;
+  const lfo = actx.createOscillator();
+  const lfoGain = actx.createGain();
+  lfo.frequency.value = 0.11; lfoGain.gain.value = 190;
+  lfo.connect(lfoGain); lfoGain.connect(bp.frequency);
+  const ng = actx.createGain();
+  ng.gain.setValueAtTime(0.001, now);
+  ng.gain.exponentialRampToValueAtTime(0.075, now + 1.8);
+  src.connect(bp); bp.connect(ng); ng.connect(masterGain);
+  src.start(now); lfo.start(now);
+  ambNodes.push(src, bp, lfo, lfoGain, ng);
+
+  // 3) Random haunted house ambient stingers (distant whisper wind, creak, eerie cello bow)
+  ambTimer = setInterval(() => {
+    if(!soundOn || !actx) return;
+    const roll = Math.random();
+    if(roll < 0.38) playSFX('creak', (Math.random() * 2 - 1) * 0.8);
+    else if(roll < 0.68) playSFX('bow', (Math.random() * 2 - 1) * 0.7);
+    else playSFX('whisper', (Math.random() * 2 - 1) * 0.9);
+  }, 5200);
+}
+
+function stopHorrorBed(){
+  clearInterval(ambTimer); ambTimer = null;
+  ambNodes.forEach(n => { try{ if(n.stop) n.stop(); n.disconnect(); }catch(e){} });
+  ambNodes = [];
+}
+
+function playSFX(type, pan = 0){
+  if(!soundOn || !actx) return;
+  const now = actx.currentTime;
+  const dest = panOutput(pan);
+
+  if(type === 'activate'){
+    // Cinema-grade dark sub boom + metallic keyhole latch + ghostly high shimmer!
+    const sub = actx.createOscillator(), sg = actx.createGain();
+    sub.type = 'sine'; sub.frequency.setValueAtTime(105, now); sub.frequency.exponentialRampToValueAtTime(28, now + 0.95);
+    sg.gain.setValueAtTime(0.45, now); sg.gain.exponentialRampToValueAtTime(0.001, now + 1.0);
+    sub.connect(sg); sg.connect(masterGain); sub.start(now); sub.stop(now + 1.05);
+
+    // Metallic latch click
+    const n = actx.createBufferSource(); n.buffer = noiseBuf;
+    const hp = actx.createBiquadFilter(); hp.type = 'bandpass'; hp.frequency.value = 1800; hp.Q.value = 4;
+    const ng = actx.createGain(); ng.gain.setValueAtTime(0.28, now); ng.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+    n.connect(hp); hp.connect(ng); ng.connect(masterGain); n.start(now); n.stop(now + 0.1);
+
+    // Eerie dissonant horror chord swell
+    [466.16, 493.88, 659.25].forEach((fr, i) => {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = 'sawtooth'; o.frequency.setValueAtTime(fr, now + 0.05);
+      o.frequency.linearRampToValueAtTime(fr * (i === 1 ? 1.02 : 0.985), now + 1.4);
+      const lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 900;
+      g.gain.setValueAtTime(0.001, now + 0.05);
+      g.gain.linearRampToValueAtTime(0.04, now + 0.45);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 1.45);
+      o.connect(lp); lp.connect(g); g.connect(panOutput((i - 1) * 0.6));
+      o.start(now + 0.05); o.stop(now + 1.5);
+    });
+  }else if(type === 'knock'){
+    // Realistic 3 polite wooden door knocks in stereo!
+    [0, 0.28, 0.56].forEach(dt => {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(145, now + dt);
+      o.frequency.exponentialRampToValueAtTime(52, now + dt + 0.085);
+      g.gain.setValueAtTime(0.38, now + dt);
+      g.gain.exponentialRampToValueAtTime(0.001, now + dt + 0.11);
+      o.connect(g); g.connect(dest); o.start(now + dt); o.stop(now + dt + 0.12);
+    });
+  }else if(type === 'latch'){
+    const n = actx.createBufferSource(); n.buffer = noiseBuf;
+    const bp = actx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2200; bp.Q.value = 5;
+    const g = actx.createGain(); g.gain.setValueAtTime(0.24, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+    n.connect(bp); bp.connect(g); g.connect(dest); n.start(now); n.stop(now + 0.08);
+  }else if(type === 'static'){
+    const n = actx.createBufferSource(); n.buffer = noiseBuf;
+    const hp = actx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 900;
+    const g = actx.createGain(); g.gain.setValueAtTime(0.16, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+    n.connect(hp); hp.connect(g); g.connect(dest); n.start(now); n.stop(now + 0.2);
+  }else if(type === 'heartbeat'){
+    // Realistic double-thump lub-dub
+    [[0, 68, 0.34], [0.18, 56, 0.24]].forEach(([dt, f0, amp]) => {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(f0, now + dt); o.frequency.exponentialRampToValueAtTime(28, now + dt + 0.14);
+      g.gain.setValueAtTime(amp, now + dt); g.gain.exponentialRampToValueAtTime(0.001, now + dt + 0.16);
+      o.connect(g); g.connect(masterGain); o.start(now + dt); o.stop(now + dt + 0.18);
+    });
+  }else if(type === 'phone'){
+    [880, 1174].forEach((f, i) => {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.09, now + i * 0.07); g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.16);
+      o.connect(g); g.connect(dest); o.start(now + i * 0.07); o.stop(now + i * 0.07 + 0.18);
+    });
+  }else if(type === 'alarm'){
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = 'sawtooth'; o.frequency.setValueAtTime(620, now); o.frequency.setValueAtTime(590, now + 0.12);
+    const lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1300;
+    g.gain.setValueAtTime(0.14, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+    o.connect(lp); lp.connect(g); g.connect(dest); o.start(now); o.stop(now + 0.28);
+  }else if(type === 'creak'){
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = 'sawtooth'; o.frequency.setValueAtTime(190, now); o.frequency.exponentialRampToValueAtTime(78, now + 0.55);
+    const bp = actx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 420; bp.Q.value = 6;
+    g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(0.07, now + 0.14); g.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
+    o.connect(bp); bp.connect(g); g.connect(dest); o.start(now); o.stop(now + 0.6);
+  }else if(type === 'bow'){
+    // Eerie bowed metal horror violin stab
+    [311.13, 329.63].forEach(fr => {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = 'sawtooth'; o.frequency.setValueAtTime(fr, now); o.frequency.linearRampToValueAtTime(fr * 1.04, now + 1.1);
+      const bp = actx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1100; bp.Q.value = 8;
+      g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(0.045, now + 0.35); g.gain.exponentialRampToValueAtTime(0.001, now + 1.2);
+      o.connect(bp); bp.connect(g); g.connect(dest); o.start(now); o.stop(now + 1.25);
+    });
+  }else if(type === 'whisper'){
+    const n = actx.createBufferSource(); n.buffer = noiseBuf;
+    const bp = actx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.setValueAtTime(1400, now); bp.frequency.linearRampToValueAtTime(2400, now + 0.7); bp.Q.value = 7;
+    const g = actx.createGain(); g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(0.11, now + 0.2); g.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
+    n.connect(bp); bp.connect(g); g.connect(dest); n.start(now); n.stop(now + 0.9);
+  }else if(type === 'repel'){
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(320, now); o.frequency.exponentialRampToValueAtTime(480, now + 0.2);
+    g.gain.setValueAtTime(0.1, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+    o.connect(g); g.connect(masterGain); o.start(now); o.stop(now + 0.26);
+  }else if(type === 'jumpscare'){
+    // Full horror screech + distorted sub slam + white noise burst!
+    const sub = actx.createOscillator(), sg = actx.createGain();
+    sub.type = 'sawtooth'; sub.frequency.setValueAtTime(140, now); sub.frequency.exponentialRampToValueAtTime(28, now + 0.9);
+    sg.gain.setValueAtTime(0.55, now); sg.gain.exponentialRampToValueAtTime(0.001, now + 0.95);
+    sub.connect(sg); sg.connect(masterGain); sub.start(now); sub.stop(now + 1.0);
+
+    [587, 622, 830, 1244].forEach((f, idx) => {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = 'sawtooth'; o.frequency.setValueAtTime(f, now); o.frequency.exponentialRampToValueAtTime(f * (idx % 2 ? 0.65 : 1.35), now + 0.75);
+      g.gain.setValueAtTime(0.16, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.8);
+      o.connect(g); g.connect(panOutput((idx - 1.5) * 0.5)); o.start(now); o.stop(now + 0.85);
+    });
+
+    const n = actx.createBufferSource(); n.buffer = noiseBuf;
+    const g = actx.createGain(); g.gain.setValueAtTime(0.45, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+    n.connect(g); g.connect(masterGain); n.start(now); n.stop(now + 0.7);
+  }
+}
+
+function toggleSound(){
+  if(!soundOn){
+    if(!initAudio()) return;
+    soundOn = true;
+    startHorrorBed();
+    playSFX('activate');
+    showToast('3:00 AM Stereo Horror Audio Active');
+  }else{
+    soundOn = false;
+    stopHorrorBed();
+  }
+  const btn = document.getElementById('soundToggle');
+  btn.classList.toggle('on', soundOn);
+  btn.setAttribute('aria-pressed', String(soundOn));
+  document.getElementById('soundLabel').textContent = soundOn ? 'Horror Audio On' : 'Horror Audio Off';
+}
+document.getElementById('soundToggle').addEventListener('click', toggleSound);
+
+/* ================= TOAST & NAV ================= */
+let toastTimer = null;
+function showToast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+}
+
+let currentView = 'hub';
+function setView(v){
+  currentView = v === 'play' ? 'play' : 'hub';
+  document.getElementById('viewHub').classList.toggle('active', currentView === 'hub');
+  document.getElementById('viewPlay').classList.toggle('active', currentView === 'play');
+  document.getElementById('tabHub').classList.toggle('active', currentView === 'hub');
+  document.getElementById('tabPlay').classList.toggle('active', currentView === 'play');
+  if(currentView === 'play'){
+    resizeGameCanvas();
+    renderNightMenu();
+    startGameLoop();
+    window.scrollTo({ top:0, behavior:'smooth' });
+  }else{
+    pauseGameLoop();
+    updateHubStats();
+  }
+  playSFX('latch');
+}
+document.getElementById('tabHub').addEventListener('click', () => setView('hub'));
+document.getElementById('tabPlay').addEventListener('click', () => { window.location.href = '/play'; });
+document.getElementById('brandHomeBtn').addEventListener('click', (e) => { e.preventDefault(); setView('hub'); });
+document.getElementById('heroPlayBtn').addEventListener('click', () => { window.location.href = '/play'; });
+document.getElementById('gatewayPlayBtn').addEventListener('click', () => { window.location.href = '/play'; });
+
+/* ================= PAGE 1: CLOCK, KEYHOLE, AUTO-SYNC YOUTUBE, 8 RULES ================= */
+function updateClock(){
+  const now = new Date();
+  const h = now.getHours(), m = now.getMinutes(), s = now.getSeconds();
+  const pad = n => String(n).padStart(2, '0');
+  document.getElementById('localClock').textContent = `${pad(h % 12 || 12)}:${pad(m)}:${pad(s)} ${h >= 12 ? 'PM' : 'AM'}`;
+  const st = document.getElementById('clockStatus'), cd = document.getElementById('clockCountdown');
+  if(h === 3){
+    st.textContent = '3:00 AM BREACH'; st.className = 'clock-status danger';
+    cd.textContent = `Stay awake · ${60 - m}m until 4:00 AM`;
+  }else{
+    st.textContent = 'SAFE HOURS'; st.className = 'clock-status safe';
+    const next3 = new Date(now); next3.setHours(3,0,0,0);
+    if(next3 <= now) next3.setDate(next3.getDate() + 1);
+    const diff = Math.floor((next3 - now) / 1000);
+    cd.textContent = `3:00 AM in ${Math.floor(diff/3600)}h ${Math.floor((diff%3600)/60)}m`;
+  }
+}
+updateClock(); setInterval(updateClock, 1000);
+
+const pupil = document.getElementById('keyholePupil');
+const glint = document.getElementById('keyholeGlint');
+const stageEl = document.getElementById('keyholeStage');
+document.addEventListener('pointermove', (e) => {
+  if(currentView !== 'hub') return;
+  const r = stageEl.getBoundingClientRect();
+  const dx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width/2)) / 260));
+  const dy = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height/2)) / 220));
+  pupil.setAttribute('cx', (90 + dx * 8).toFixed(1));
+  pupil.setAttribute('cy', (66 + dy * 4.5).toFixed(1));
+  glint.setAttribute('cx', (92.5 + dx * 8).toFixed(1));
+  glint.setAttribute('cy', (63.5 + dy * 4.5).toFixed(1));
+});
+
+let allVideos = [...SEED_VIDEOS];
+function renderVideos(q = ''){
+  const grid = document.getElementById('videoGrid');
+  const t = q.trim().toLowerCase();
+  const list = allVideos.filter(v => !t || v.title.toLowerCase().includes(t));
+  if(!list.length){
+    grid.innerHTML = `<div style="grid-column:1/-1;padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--border);border-radius:10px">No case files match "${t.replace(/</g,'&lt;')}".</div>`;
+    return;
+  }
+  grid.innerHTML = list.map((v, i) => `
+    <a class="vcard" href="${v.url}" target="_blank" rel="noopener">
+      <div class="vthumb">
+        <img src="${v.thumbnail}" alt="${v.title.replace(/"/g,'&quot;')}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none;position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#1d080b 0%,#060608 75%);align-items:center;justify-content:center;flex-direction:column;gap:8px;padding:14px;text-align:center">
+          <svg width="42" height="42" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#050505" stroke="#e50914" stroke-width="4"/><path d="M32 16a10 10 0 0 0-5 18.6L24 48h16l-3-13.4A10 10 0 0 0 32 16z" fill="#f2efe9"/><circle cx="32" cy="26" r="3" fill="#e50914"/></svg>
+          <span style="font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:#ff6b72;text-transform:uppercase">WATCH ON YOUTUBE ↗</span>
+        </div>
+        ${i === 0 ? '<span class="vbadge">Latest File</span>' : ''}
+        ${v.duration ? `<span class="vdur">${v.duration}</span>` : ''}
+      </div>
+      <div class="vbody">
+        <div class="vtitle">${v.title}</div>
+        <div class="vmeta"><span>${v.published || 'YouTube'}</span><span style="color:var(--red)">Watch ↗</span></div>
+      </div>
+    </a>
+  `).join('');
+}
+
+async function syncYouTubeFeed(manual = false){
+  const badge = document.getElementById('syncBadge');
+  badge.classList.remove('live'); badge.textContent = '● Syncing YouTube...';
+  try{
+    let fetched = null;
+    if(location.protocol.startsWith('http') && location.hostname.includes('netlify')){
+      try{
+        const nr = await fetch('/.netlify/functions/videos', { cache:'no-store' });
+        if(nr.ok){ const nj = await nr.json(); if(Array.isArray(nj.videos) && nj.videos.length) fetched = nj.videos; }
+      }catch(e){}
+    }
+    if(!fetched){
+      const res = await fetch(RSS2JSON_URL, { cache:'no-store' });
+      if(res.ok){
+        const data = await res.json();
+        if(data.status === 'ok' && Array.isArray(data.items) && data.items.length){
+          fetched = data.items.map(item => {
+            const match = (item.link || '').match(/[?&]v=([^&]+)/);
+            const id = match ? match[1] : (item.guid || '').split(':').pop();
+            const seed = SEED_VIDEOS.find(s => s.id === id);
+            const dt = item.pubDate ? new Date(item.pubDate.replace(' ','T')+'Z') : null;
+            return {
+              id, title: item.title, duration: seed ? seed.duration : '',
+              published: dt && !isNaN(dt) ? dt.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}) : 'YouTube',
+              thumbnail: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+              url: item.link || `https://www.youtube.com/watch?v=${id}`
+            };
+          });
+        }
+      }
+    }
+    if(fetched && fetched.length){
+      allVideos = fetched; badge.classList.add('live');
+      badge.textContent = `● Live Synced (${allVideos.length} files)`;
+      if(manual) showToast(`Synced ${allVideos.length} videos from @theunkeptrules`);
+    }else throw new Error('fallback');
+  }catch(e){
+    allVideos = [...SEED_VIDEOS];
+    badge.textContent = `● Archive Ready (${allVideos.length} verified files)`;
+    if(manual) showToast('Showing verified archive (live RSS sync runs on Netlify)');
+  }
+  renderVideos(document.getElementById('videoSearch').value);
+}
+document.getElementById('videoSearch').addEventListener('input', e => renderVideos(e.target.value));
+document.getElementById('refreshFeedBtn').addEventListener('click', () => { playSFX('latch'); syncYouTubeFeed(true); });
+renderVideos(); syncYouTubeFeed(false);
+
+const readRules = new Set();
+function renderRulesBoard(){
+  const grid = document.getElementById('rulesGrid');
+  grid.innerHTML = BANNER_RULES.map(r => {
+    const isRead = readRules.has(r.num), unlocked8 = readRules.size >= 3;
+    const noteText = r.isRule8 ? (unlocked8 ? "UNSEALED: Subscribe before 3:00 AM so the next file reaches you before the knock does." : r.note) : r.note;
+    return `<button class="rcard ${isRead ? 'read open' : ''} ${r.isRule8 ? 'rule8' : ''}" data-rnum="${r.num}" type="button">
+      <div class="rnum">Rule 0${r.num} ${isRead ? '· READ' : ''}</div>
+      <div class="rhead">${r.title}</div>
+      <div class="rnote">${noteText}</div>
+    </button>`;
+  }).join('');
+  grid.querySelectorAll('.rcard').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const n = Number(btn.dataset.rnum);
+      if(n === 8 && readRules.size >= 3){ window.open('https://www.youtube.com/@theunkeptrules?sub_confirmation=1','_blank','noopener'); return; }
+      if(n < 8) readRules.add(n);
+      playSFX(n === 8 ? 'heartbeat' : 'latch');
+      document.getElementById('ruleReadProgress').textContent = readRules.size >= 3 ? `Rule 8 Unsealed · ${readRules.size} / 7 checked` : `Tap any rule to inspect · ${readRules.size} / 7 checked`;
+      if(readRules.size === 3) showToast('Rule 8 unsealed. Check the keyhole.');
+      renderRulesBoard();
+    });
+  });
+}
+renderRulesBoard();
+
+function updateHubStats(){
+  document.getElementById('hubClearedCount').textContent = `${saveState.cleared.length} / 3`;
+  document.getElementById('hubBestEndless').textContent = `${saveState.bestEndless}s`;
+}
+updateHubStats();
+
+/* ================= PAGE 2: REAL-TIME ROOM SURVIVAL HORROR ENGINE ================= */
+const NIGHTS = [
+  { id:'n1', code:'NIGHT 01', name:'The 3 AM Apartment', desc:'Survive 75s (3 AM–6 AM). Learn the Keyhole, CCTV, Phone & Breath.', duration:75, spawnRate:7.5, speed:1.0 },
+  { id:'n2', code:'NIGHT 02', name:'Floor 0 Escalation', desc:'Survive 95s. Faster door knocks, Floor 0 breaches & green camera dots.', duration:95, spawnRate:5.6, speed:1.25 },
+  { id:'n3', code:'NIGHT 03', name:'Unkept Nightmare', desc:'Survive 110s. Overlapping threats from all 4 channel episodes.', duration:110, spawnRate:4.2, speed:1.5 },
+  { id:'endless', code:'ENDLESS', name:'3:00 AM Never Ends', desc:'Endless survival mode. How many seconds can you last?', duration:99999, spawnRate:5.0, speed:1.15 }
+];
+
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+let rafId = null;
+
+let G = {
+  phase: 'menu', // menu | playing | jumpscare | over
+  night: NIGHTS[0],
+  elapsed: 0,
+  lastTs: 0,
+  animT: 0,
+  repelled: 0,
+  viewMode: 'room', // room | keyhole | cctv_floor0 | cctv_dog
+  phoneLit: 100, // 0 = black mirror death!
+  breath: 100,
+  holdingBreath: false,
+  bracingDoor: false,
+  shake: 0,
+  hbTimer: 0,
+  spawnTimer: 3.5,
+  // Active threats (0 = inactive, >0 = danger progress 0..1)
+  doorThreat: { active:false, progress:0, peekingSeen:false },
+  cctvThreat: { active:false, cam:'floor0', progress:0 }, // floor0 or dog
+  phoneThreat: { active:false, progress:0 }, // green camera dot / 90N GPS
+  ceilingThreat: { active:false, progress:0, holdTime:0 }, // hold breath stealth!
+  scareType: '',
+  scareTimer: 0,
+  deathCause: '',
+  deathVideo: CHANNEL_URL,
+  won: false
+};
+
+function resizeGameCanvas(){
+  const r = canvas.getBoundingClientRect();
+  if(!r.width) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(r.width * dpr);
+  canvas.height = Math.round(r.height * dpr);
+}
+if(window.ResizeObserver){ new ResizeObserver(resizeGameCanvas).observe(canvas); }
+window.addEventListener('resize', resizeGameCanvas);
+
+function renderNightMenu(){
+  const grid = document.getElementById('caseGrid');
+  grid.innerHTML = NIGHTS.map(n => {
+    const done = saveState.cleared.includes(n.id);
+    return `<button class="case-btn ${done ? 'cleared' : ''}" data-nid="${n.id}" type="button" ${n.id==='endless'?'style="border-color:rgba(245,197,24,.5)"':''}>
+      <span class="case-code" ${n.id==='endless'?'style="color:var(--yellow)"':''}>${n.code}</span>
+      <span class="case-name">${n.name}</span>
+      <span class="case-desc">${n.desc}</span>
+      <span class="case-stat">${n.id==='endless' ? `BEST: ${saveState.bestEndless}s` : (done ? '✓ SURVIVED UNTIL 6 AM' : 'CLICK TO ENTER ROOM')}</span>
+    </button>`;
+  }).join('');
+  grid.querySelectorAll('.case-btn').forEach(b => b.addEventListener('click', () => startNight(b.dataset.nid)));
+}
+
+function startNight(id){
+  // Auto-enable horror audio on start if not already on, since it's a user click!
+  if(!soundOn && initAudio()){
+    soundOn = true; startHorrorBed();
+    const sb = document.getElementById('soundToggle');
+    sb.classList.add('on'); sb.setAttribute('aria-pressed','true');
+    document.getElementById('soundLabel').textContent = 'Horror Audio On';
+  }
+  playSFX('activate');
+  const night = NIGHTS.find(n => n.id === id) || NIGHTS[0];
+  G = {
+    phase:'playing', night, elapsed:0, lastTs:performance.now(), animT:0, repelled:0,
+    viewMode:'room', phoneLit:100, breath:100, holdingBreath:false, bracingDoor:false,
+    shake:0, hbTimer:0, spawnTimer:3.2,
+    doorThreat:{ active:false, progress:0, peekingSeen:false },
+    cctvThreat:{ active:false, cam:'floor0', progress:0 },
+    phoneThreat:{ active:false, progress:0 },
+    ceilingThreat:{ active:false, progress:0, holdTime:0 },
+    scareType:'', scareTimer:0, deathCause:'', deathVideo:CHANNEL_URL, won:false
+  };
+  document.getElementById('menuOverlay').classList.add('hidden');
+  document.getElementById('resultOverlay').classList.add('hidden');
+  document.getElementById('ruleClipboard').classList.add('hidden');
+  document.getElementById('hudNightLabel').textContent = night.code;
+  updateAlert('3:00 AM SHIFT STARTED. Keep your phone lit. Watch the door, CCTV, and ceiling.', false);
+  startGameLoop();
+}
+
+function updateAlert(text, danger){
+  const strip = document.getElementById('alertStrip');
+  strip.classList.toggle('danger', !!danger);
+  document.getElementById('alertText').textContent = text;
+}
+
+function triggerJumpscare(scareType, cause, videoUrl){
+  if(G.phase !== 'playing') return;
+  G.phase = 'jumpscare';
+  G.scareType = scareType;
+  G.scareTimer = 1.15;
+  G.shake = 1.0;
+  G.deathCause = cause;
+  G.deathVideo = videoUrl || CHANNEL_URL;
+  G.holdingBreath = false;
+  G.bracingDoor = false;
+  playSFX('jumpscare');
+}
+
+function finishShift(won){
+  G.phase = 'over';
+  G.won = won;
+  if(won && G.night.id !== 'endless' && !saveState.cleared.includes(G.night.id)){
+    saveState.cleared.push(G.night.id); writeSave(saveState);
+  }
+  if(G.night.id === 'endless' && Math.floor(G.elapsed) > saveState.bestEndless){
+    saveState.bestEndless = Math.floor(G.elapsed); writeSave(saveState);
+  }
+  updateHubStats();
+  const title = document.getElementById('resTitle'), sum = document.getElementById('resSummary');
+  if(won){
+    title.innerHTML = '6:00 AM · <span>YOU SURVIVED</span>';
+    sum.textContent = `Sunrise hit the window. You cleared ${G.night.name} and repelled ${G.repelled} anomalies without breaking a single rule.`;
+    document.getElementById('watchVideoBtn').href = CHANNEL_URL;
+  }else{
+    title.innerHTML = '3:00 AM · <span>CONTAINMENT LOST</span>';
+    sum.textContent = `${G.deathCause} You lasted ${Math.floor(G.elapsed)}s and repelled ${G.repelled} threats.`;
+    document.getElementById('watchVideoBtn').href = G.deathVideo;
+  }
+  document.getElementById('resultOverlay').classList.remove('hidden');
+}
+
+/* ================= INTERACTIONS (CANVAS CLICK + DECK BUTTONS + KEYS) ================= */
+function actionDoor(){
+  if(G.phase !== 'playing') return;
+  if(G.holdingBreath) return;
+  if(G.viewMode === 'keyhole'){
+    if(G.doorThreat.active){
+      // Brace the deadbolt!
+      G.doorThreat.active = false; G.doorThreat.progress = 0; G.repelled++;
+      G.viewMode = 'room';
+      playSFX('latch', -0.6); playSFX('repel');
+      updateAlert('DEADBOLT BRACED! Footsteps retreat down the hall.', false);
+    }else{
+      G.viewMode = 'room'; playSFX('latch', -0.4);
+    }
+  }else{
+    G.viewMode = 'keyhole';
+    playSFX('latch', -0.6);
+    if(G.doorThreat.active){
+      G.doorThreat.peekingSeen = true;
+      playSFX('bow', -0.5);
+      updateAlert('RED EYES AT THE KEYHOLE! Press [1] or click BRACE LOCK immediately!', true);
+    }else{
+      updateAlert('Hallway is empty. Press [1] to step back.', false);
+    }
+  }
+}
+
+function actionCctv(){
+  if(G.phase !== 'playing') return;
+  if(G.holdingBreath) return;
+  playSFX('static', 0);
+  if(G.viewMode === 'cctv_floor0' || G.viewMode === 'cctv_dog'){
+    // Cutting feed repels active CCTV anomaly!
+    if(G.cctvThreat.active && ((G.viewMode === 'cctv_floor0' && G.cctvThreat.cam === 'floor0') || (G.viewMode === 'cctv_dog' && G.cctvThreat.cam === 'dog'))){
+      G.cctvThreat.active = false; G.cctvThreat.progress = 0; G.repelled++;
+      G.viewMode = 'room';
+      playSFX('repel');
+      updateAlert('CCTV FEED CUT! Connection severed before it locked onto you.', false);
+      return;
+    }
+    if(G.viewMode === 'cctv_floor0') G.viewMode = 'cctv_dog';
+    else G.viewMode = 'room';
+  }else{
+    G.viewMode = G.cctvThreat.active ? (G.cctvThreat.cam === 'dog' ? 'cctv_dog' : 'cctv_floor0') : 'cctv_floor0';
+    if(G.cctvThreat.active){
+      playSFX('alarm', 0);
+      updateAlert(G.cctvThreat.cam === 'floor0' ? 'FLOOR 0 ELEVATOR OPEN! Press [2] to CUT FEED now!' : 'DOG UPRIGHT IN CHAIR! Do NOT call him—press [2] to CUT FEED!', true);
+    }
+  }
+}
+
+function actionPhone(){
+  if(G.phase !== 'playing') return;
+  if(G.holdingBreath) return;
+  G.viewMode = 'room';
+  G.phoneLit = Math.min(100, G.phoneLit + 45);
+  playSFX('phone', 0.65);
+  if(G.phoneThreat.active){
+    G.phoneThreat.active = false; G.phoneThreat.progress = 0; G.repelled++;
+    playSFX('repel');
+    updateAlert('LENS TILTED AWAY! Blocked the second photo & kept screen lit.', false);
+  }else{
+    updateAlert('Phone screen woken. Brightness restored—no black mirror.', false);
+  }
+}
+
+function setHoldBreath(on){
+  if(G.phase !== 'playing'){ G.holdingBreath = false; return; }
+  G.holdingBreath = on;
+  if(on){
+    G.viewMode = 'room';
+    playSFX('heartbeat');
+  }
+}
+
+// Click directly inside the 16:9 room canvas!
+canvas.addEventListener('pointerdown', (e) => {
+  if(G.phase !== 'playing') return;
+  const r = canvas.getBoundingClientRect();
+  const x = ((e.clientX - r.left) / r.width) * 1280;
+  const y = ((e.clientY - r.top) / r.height) * 720;
+  if(G.viewMode === 'keyhole'){ actionDoor(); return; }
+  if(G.viewMode === 'cctv_floor0' || G.viewMode === 'cctv_dog'){ actionCctv(); return; }
+  // Room hotspots: Left = Door (x < 420), Center = CCTV Monitor (420..860), Right = Phone (x > 860)
+  if(x < 420) actionDoor();
+  else if(x < 860) actionCctv();
+  else actionPhone();
+});
+
+document.getElementById('btnDoor').addEventListener('click', actionDoor);
+document.getElementById('btnCctv').addEventListener('click', actionCctv);
+document.getElementById('btnPhone').addEventListener('click', actionPhone);
+const breathBtn = document.getElementById('btnBreath');
+breathBtn.addEventListener('pointerdown', () => setHoldBreath(true));
+window.addEventListener('pointerup', () => { if(G.holdingBreath) setHoldBreath(false); });
+
+window.addEventListener('keydown', (e) => {
+  if(currentView !== 'play') return;
+  if(e.repeat && e.code !== 'Space') return;
+  if(e.key === '1') actionDoor();
+  else if(e.key === '2') actionCctv();
+  else if(e.key === '3') actionPhone();
+  else if(e.code === 'Space'){ e.preventDefault(); setHoldBreath(true); }
+  else if(e.key.toLowerCase() === 'r') toggleClipboard();
+});
+window.addEventListener('keyup', (e) => {
+  if(e.code === 'Space') setHoldBreath(false);
+});
+
+function toggleClipboard(){
+  document.getElementById('ruleClipboard').classList.toggle('hidden');
+  playSFX('latch');
+}
+document.getElementById('toggleRulesBtn').addEventListener('click', toggleClipboard);
+document.getElementById('closeClipBtn').addEventListener('click', toggleClipboard);
+document.getElementById('backToCasesBtn').addEventListener('click', () => {
+  G.phase = 'menu';
+  document.getElementById('resultOverlay').classList.add('hidden');
+  document.getElementById('menuOverlay').classList.remove('hidden');
+  renderNightMenu();
+});
+document.getElementById('menuReturnBtn').addEventListener('click', () => {
+  G.phase = 'menu';
+  document.getElementById('resultOverlay').classList.add('hidden');
+  document.getElementById('menuOverlay').classList.remove('hidden');
+  renderNightMenu();
+});
+document.getElementById('retryBtn').addEventListener('click', () => startNight(G.night.id));
+
+/* ================= SIMULATION STEP ================= */
+function spawnNextThreat(){
+  const idle = [];
+  if(!G.doorThreat.active) idle.push('door');
+  if(!G.cctvThreat.active) idle.push('cctv');
+  if(!G.phoneThreat.active) idle.push('phone');
+  if(!G.ceilingThreat.active) idle.push('ceiling');
+  if(!idle.length) return;
+  const pick = idle[Math.floor(Math.random() * idle.length)];
+  if(pick === 'door'){
+    G.doorThreat = { active:true, progress:0, peekingSeen:false };
+    playSFX('knock', -0.85);
+    updateAlert('THREE POLITE KNOCKS AT THE FRONT DOOR! Click the Door [1] to check keyhole!', true);
+  }else if(pick === 'cctv'){
+    const cam = Math.random() < 0.5 ? 'floor0' : 'dog';
+    G.cctvThreat = { active:true, cam, progress:0 };
+    playSFX('alarm', 0);
+    updateAlert(cam === 'floor0' ? 'CCTV ALERT: Elevator stopped on FLOOR 0! Check Monitor [2] & cut feed!' : 'CCTV ALERT: Movement in Living Room Chair! Check Monitor [2]!', true);
+  }else if(pick === 'phone'){
+    G.phoneThreat = { active:true, progress:0 };
+    playSFX('phone', 0.85);
+    updateAlert('PHONE ALERT: Green camera dot active / 90°N GPS ping! Tap Phone [3]!', true);
+  }else{
+    G.ceilingThreat = { active:true, progress:0, holdTime:0 };
+    playSFX('whisper', 0);
+    G.viewMode = 'room';
+    updateAlert('SOMETHING IS ON THE CEILING! HOLD BREATH [SPACE] UNTIL IT LEAVES!', true);
+  }
+}
+
+function updateSimulation(dt){
+  G.animT += dt;
+  if(G.shake > 0) G.shake = Math.max(0, G.shake - dt * 1.4);
+
+  if(G.phase === 'jumpscare'){
+    G.scareTimer -= dt;
+    if(G.scareTimer <= 0) finishShift(false);
+    return;
+  }
+  if(G.phase !== 'playing') return;
+
+  G.elapsed += dt;
+  const spd = G.night.speed * (G.night.id === 'endless' ? (1 + G.elapsed / 120) : 1);
+
+  // Clock progress: 3:00 AM -> 6:00 AM
+  if(G.night.id !== 'endless'){
+    const frac = Math.min(1, G.elapsed / G.night.duration);
+    const totalMins = Math.floor(frac * 180);
+    const hr = 3 + Math.floor(totalMins / 60);
+    const mn = totalMins % 60;
+    document.getElementById('hudClock').textContent = `${hr}:${String(mn).padStart(2,'0')} AM`;
+    if(G.elapsed >= G.night.duration){ finishShift(true); return; }
+  }else{
+    document.getElementById('hudClock').textContent = `3:${String(Math.floor(G.elapsed)%60).padStart(2,'0')} AM (${Math.floor(G.elapsed)}s)`;
+  }
+
+  // Phone brightness passively drains (Rule: Don't lock the screen!)
+  G.phoneLit = Math.max(0, G.phoneLit - dt * 4.4 * spd);
+  if(G.phoneLit <= 0){
+    triggerJumpscare('phone', 'Your phone screen locked into a black mirror. Rule 2 broken.', 'https://www.youtube.com/watch?v=gun32nDTBKg');
+    return;
+  }
+
+  // Breath bar
+  if(G.holdingBreath){
+    G.breath = Math.max(0, G.breath - dt * 24);
+    G.hbTimer -= dt;
+    if(G.hbTimer <= 0){ playSFX('heartbeat'); G.hbTimer = 0.65; }
+    if(G.breath <= 0){
+      G.holdingBreath = false;
+      updateAlert('YOU GASPED FOR AIR!', true);
+    }
+  }else{
+    G.breath = Math.min(100, G.breath + dt * 26);
+  }
+
+  // Spawn threats
+  G.spawnTimer -= dt;
+  if(G.spawnTimer <= 0){
+    spawnNextThreat();
+    G.spawnTimer = Math.max(2.6, G.night.spawnRate / spd + (Math.random() * 1.4 - 0.5));
+  }
+
+  // Advance active threats
+  if(G.doorThreat.active){
+    G.doorThreat.progress += dt * 0.115 * spd;
+    if(G.doorThreat.progress >= 1){
+      triggerJumpscare('door', 'You failed to brace the deadbolt after the three knocks.', CHANNEL_URL); return;
+    }
+  }
+  if(G.cctvThreat.active){
+    G.cctvThreat.progress += dt * 0.11 * spd;
+    if(G.cctvThreat.progress >= 1){
+      triggerJumpscare(G.cctvThreat.cam,
+        G.cctvThreat.cam === 'floor0' ? 'The Floor 0 elevator entity rode up to your room.' : 'The thing in your dining chair reached the hallway.',
+        G.cctvThreat.cam === 'floor0' ? 'https://www.youtube.com/watch?v=HzHxjj016XQ' : 'https://www.youtube.com/watch?v=6SSU4Z9qMVQ'
+      ); return;
+    }
+  }
+  if(G.phoneThreat.active){
+    G.phoneThreat.progress += dt * 0.125 * spd;
+    if(G.phoneThreat.progress >= 1){
+      triggerJumpscare('phone', 'It took the second photo while the green camera dot was active.', 'https://www.youtube.com/watch?v=gun32nDTBKg'); return;
+    }
+  }
+  if(G.ceilingThreat.active){
+    if(G.holdingBreath && G.viewMode === 'room'){
+      G.ceilingThreat.holdTime += dt;
+      if(G.ceilingThreat.holdTime >= 2.2){
+        G.ceilingThreat.active = false; G.ceilingThreat.progress = 0; G.ceilingThreat.holdTime = 0; G.repelled++;
+        playSFX('repel');
+        updateAlert('IT PASSED! The red eyes vanished back into the ceiling.', false);
+      }
+    }else{
+      G.ceilingThreat.progress += dt * 0.19 * spd;
+      if(G.ceilingThreat.progress >= 1){
+        triggerJumpscare('ceiling', 'You moved or breathed while it was watching from the ceiling corner.', 'https://www.youtube.com/watch?v=fPymeJJKPVM'); return;
+      }
+    }
+  }
+
+  // Update HUD meters & tactile buttons
+  const pb = document.getElementById('phoneBar'), bb = document.getElementById('breathBar');
+  pb.style.width = `${G.phoneLit}%`; pb.className = 'meter-fill ' + (G.phoneLit < 28 ? 'crit' : G.phoneLit < 55 ? 'warn' : '');
+  bb.style.width = `${G.breath}%`; bb.className = 'meter-fill ' + (G.breath < 25 ? 'crit' : G.breath < 55 ? 'warn' : '');
+  document.getElementById('hudSurvived').textContent = `THREATS REPELLED: ${G.repelled}`;
+
+  const bDoor = document.getElementById('btnDoor'), bCctv = document.getElementById('btnCctv'), bPhone = document.getElementById('btnPhone'), bBreath = document.getElementById('btnBreath');
+  bDoor.className = 'deck-btn' + (G.viewMode === 'keyhole' ? ' active-mode' : '') + (G.doorThreat.active ? ' urgent' : '');
+  document.getElementById('btnDoorTitle').textContent = G.viewMode === 'keyhole' ? (G.doorThreat.active ? 'BRACE LOCK!' : 'Step Back') : 'Peep Keyhole';
+  bCctv.className = 'deck-btn' + (G.viewMode.startsWith('cctv') ? ' active-mode' : '') + (G.cctvThreat.active ? ' urgent' : '');
+  document.getElementById('btnCctvTitle').textContent = G.viewMode.startsWith('cctv') ? (G.cctvThreat.active ? 'CUT FEED!' : 'Next Cam / Off') : 'CCTV Monitor';
+  bPhone.className = 'deck-btn' + ((G.phoneThreat.active || G.phoneLit < 30) ? ' urgent' : '');
+  document.getElementById('btnPhoneTitle').textContent = G.phoneThreat.active ? 'TILT LENS!' : 'Wake Phone';
+  bBreath.className = 'deck-btn' + (G.holdingBreath ? ' active-mode' : '') + (G.ceilingThreat.active ? ' urgent' : '');
+}
+
+/* ================= PROCEDURAL 2D STYLE-5 HORROR ROOM RENDERER ================= */
+function drawRoomCanvas(){
+  const w = canvas.width, h = canvas.height;
+  ctx.save();
+  ctx.fillStyle = '#040405'; ctx.fillRect(0, 0, w, h);
+  ctx.scale(w / 1280, h / 720);
+
+  if(G.shake > 0){
+    ctx.translate((Math.random() - 0.5) * 32 * G.shake, (Math.random() - 0.5) * 24 * G.shake);
+  }
+
+  const t = G.animT;
+
+  if(G.phase === 'jumpscare'){
+    // FULL-SCREEN PROCEDURAL HORROR JUMPSCARE
+    ctx.fillStyle = Math.sin(t * 60) > 0 ? '#180204' : '#050505';
+    ctx.fillRect(0, 0, 1280, 720);
+    const sc = 1 + (1.15 - G.scareTimer) * 0.7;
+    ctx.save(); ctx.translate(640, 360); ctx.scale(sc, sc);
+    // Pale twisted face outline
+    ctx.strokeStyle = '#f2efe9'; ctx.lineWidth = 10; ctx.shadowColor = '#e50914'; ctx.shadowBlur = 35;
+    ctx.beginPath(); ctx.ellipse(0, 0, 210, 270, 0, 0, Math.PI * 2); ctx.stroke();
+    // Giant glowing red eyes
+    ctx.fillStyle = '#e50914';
+    ctx.beginPath(); ctx.ellipse(-78, -55, 42, 26, 0.12, 0, Math.PI * 2); ctx.ellipse(78, -55, 42, 26, -0.12, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#050505';
+    ctx.beginPath(); ctx.arc(-78, -55, 10, 0, Math.PI * 2); ctx.arc(78, -55, 10, 0, Math.PI * 2); ctx.fill();
+    // Wide screaming void mouth
+    ctx.fillStyle = '#050505'; ctx.strokeStyle = '#e50914'; ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.ellipse(0, 105, 95, 115, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.restore();
+    ctx.restore();
+    return;
+  }
+
+  if(G.viewMode === 'keyhole'){
+    // ZOOMED KEYHOLE PEEP VIEW
+    ctx.fillStyle = '#020203'; ctx.fillRect(0, 0, 1280, 720);
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(640, 290, 145, 0, Math.PI * 2);
+    ctx.moveTo(570, 390); ctx.lineTo(525, 620); ctx.lineTo(755, 620); ctx.lineTo(710, 390); ctx.closePath();
+    ctx.clip();
+    // Hallway inside keyhole
+    ctx.fillStyle = '#0d0c10'; ctx.fillRect(420, 100, 440, 560);
+    ctx.strokeStyle = '#3a353c'; ctx.lineWidth = 3;
+    ctx.strokeRect(520, 160, 240, 420);
+    if(G.doorThreat.active){
+      const zoom = 0.8 + G.doorThreat.progress * 0.7;
+      ctx.save(); ctx.translate(640, 310); ctx.scale(zoom, zoom);
+      ctx.fillStyle = '#060608'; ctx.beginPath(); ctx.arc(0, 0, 78, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#e50914'; ctx.shadowColor = '#e50914'; ctx.shadowBlur = 24;
+      ctx.beginPath(); ctx.arc(-28, -8, 12, 0, Math.PI * 2); ctx.arc(28, -8, 12, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#f2efe9'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(0, 24, 34, 0.15, Math.PI - 0.15); ctx.stroke();
+      ctx.restore();
+    }else{
+      ctx.fillStyle = '#8d8884'; ctx.font = '600 18px "IBM Plex Mono", monospace';
+      ctx.fillText('HALLWAY CLEAR', 566, 300);
+    }
+    ctx.restore();
+    // Red keyhole rim
+    ctx.strokeStyle = G.doorThreat.active ? '#e50914' : '#f2efe9'; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.arc(640, 290, 148, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = G.doorThreat.active ? '#ff555e' : '#f2efe9';
+    ctx.font = '700 22px "IBM Plex Mono", monospace';
+    ctx.fillText(G.doorThreat.active ? 'CLICK OR PRESS [1] TO BRACE DEADBOLT!' : 'PEEPING KEYHOLE · PRESS [1] TO STEP BACK', 370, 680);
+    ctx.restore();
+    return;
+  }
+
+  if(G.viewMode === 'cctv_floor0' || G.viewMode === 'cctv_dog'){
+    // LIVE CCTV MONITOR FULLSCREEN
+    ctx.fillStyle = '#070a09'; ctx.fillRect(0, 0, 1280, 720);
+    ctx.strokeStyle = '#26332c'; ctx.lineWidth = 4; ctx.strokeRect(30, 30, 1220, 660);
+    ctx.fillStyle = '#e50914'; ctx.beginPath(); ctx.arc(68, 68, 8, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#f2efe9'; ctx.font = '600 22px "IBM Plex Mono", monospace';
+    const isFloor0 = G.viewMode === 'cctv_floor0';
+    ctx.fillText(isFloor0 ? 'CAM 01 · ELEVATOR LOBBY' : 'CAM 02 · LIVING ROOM CHAIR', 88, 76);
+
+    if(isFloor0){
+      const threatHere = G.cctvThreat.active && G.cctvThreat.cam === 'floor0';
+      ctx.strokeStyle = '#f2efe9'; ctx.lineWidth = 4; ctx.strokeRect(380, 140, 520, 500);
+      ctx.fillStyle = '#14080a'; ctx.fillRect(590, 68, 100, 52);
+      ctx.strokeStyle = threatHere ? '#e50914' : '#8d8884'; ctx.strokeRect(590, 68, 100, 52);
+      ctx.fillStyle = threatHere ? '#e50914' : '#4ade80'; ctx.font = '900 38px "IBM Plex Mono", monospace';
+      ctx.fillText(threatHere ? '0' : 'L', 628, 106);
+      const gap = threatHere ? 140 : 8;
+      ctx.fillStyle = '#0d0e11';
+      ctx.fillRect(382, 142, 258 - gap, 496); ctx.fillRect(640 + gap, 142, 258 - gap, 496);
+      if(threatHere){
+        ctx.fillStyle = '#f5c518'; ctx.shadowColor = '#f5c518'; ctx.shadowBlur = 20;
+        ctx.beginPath(); ctx.arc(622, 340, 8, 0, Math.PI * 2); ctx.arc(658, 340, 8, 0, Math.PI * 2); ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = '#ff555e'; ctx.font = '700 24px "IBM Plex Mono", monospace';
+        ctx.fillText('FLOOR 0 BREACH! CLICK OR PRESS [2] TO CUT FEED!', 315, 675);
+      }
+    }else{
+      const threatHere = G.cctvThreat.active && G.cctvThreat.cam === 'dog';
+      // Wooden chair
+      ctx.strokeStyle = '#f2efe9'; ctx.lineWidth = 4;
+      ctx.strokeRect(520, 250, 240, 220);
+      ctx.beginPath(); ctx.moveTo(520, 470); ctx.lineTo(520, 620); ctx.moveTo(760, 470); ctx.lineTo(760, 620); ctx.stroke();
+      if(threatHere){
+        ctx.fillStyle = '#09090b'; ctx.strokeStyle = '#f2efe9'; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.ellipse(640, 415, 62, 92, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.arc(640, 290, 46, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#f5c518'; ctx.shadowColor = '#f5c518'; ctx.shadowBlur = 22;
+        ctx.beginPath(); ctx.arc(624, 286, 7, 0, Math.PI * 2); ctx.arc(656, 286, 7, 0, Math.PI * 2); ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = '#ff555e'; ctx.font = '700 24px "IBM Plex Mono", monospace';
+        ctx.fillText('IT IS SITTING UPRIGHT! PRESS [2] TO CUT FEED!', 325, 675);
+      }else{
+        ctx.fillStyle = '#8d8884'; ctx.font = '600 20px "IBM Plex Mono", monospace';
+        ctx.fillText('CHAIR EMPTY · NORMAL', 525, 360);
+      }
+    }
+    ctx.restore();
+    return;
+  }
+
+  /* ===== MAIN 1ST-PERSON DARK BEDROOM VIEW ===== */
+  // Perspective room walls
+  ctx.strokeStyle = 'rgba(242,239,233,.14)'; ctx.lineWidth = 2;
+  ctx.strokeRect(120, 80, 1040, 560);
+  ctx.beginPath();
+  ctx.moveTo(0, 0); ctx.lineTo(120, 80); ctx.moveTo(1280, 0); ctx.lineTo(1160, 80);
+  ctx.moveTo(0, 720); ctx.lineTo(120, 640); ctx.moveTo(1280, 720); ctx.lineTo(1160, 640);
+  ctx.stroke();
+
+  // 1) LEFT: FRONT DOOR + GLOWING KEYHOLE
+  ctx.fillStyle = G.doorThreat.active ? '#16090b' : '#0b0a0d';
+  ctx.strokeStyle = G.doorThreat.active ? '#e50914' : '#f2efe9';
+  ctx.lineWidth = G.doorThreat.active ? 5 : 3;
+  ctx.fillRect(150, 150, 230, 490); ctx.strokeRect(150, 150, 230, 490);
+  // Keyhole icon on door
+  ctx.fillStyle = G.doorThreat.active ? '#e50914' : '#f2efe9';
+  ctx.beginPath(); ctx.arc(265, 340, 14, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(259, 348); ctx.lineTo(254, 376); ctx.lineTo(276, 376); ctx.lineTo(271, 348); ctx.fill();
+  ctx.fillStyle = '#f2efe9'; ctx.font = '600 16px "IBM Plex Mono", monospace';
+  ctx.fillText(G.doorThreat.active ? 'KNOCKING! [1]' : 'FRONT DOOR [1]', 196, 134);
+
+  // 2) CENTER: CCTV SECURITY MONITOR ON DESK
+  ctx.fillStyle = '#090b0c';
+  ctx.strokeStyle = G.cctvThreat.active ? '#e50914' : '#f2efe9';
+  ctx.lineWidth = G.cctvThreat.active ? 5 : 3;
+  ctx.fillRect(465, 220, 350, 240); ctx.strokeRect(465, 220, 350, 240);
+  // Desk line
+  ctx.strokeStyle = 'rgba(242,239,233,.3)'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(410, 500); ctx.lineTo(870, 500); ctx.stroke();
+  ctx.fillStyle = G.cctvThreat.active ? '#ff555e' : '#4ade80';
+  ctx.font = '600 18px "IBM Plex Mono", monospace';
+  ctx.fillText(G.cctvThreat.active ? '● ANOMALY DETECTED!' : '● CCTV STANDBY', 530, 345);
+  ctx.fillStyle = '#f2efe9'; ctx.font = '600 16px "IBM Plex Mono", monospace';
+  ctx.fillText('CCTV MONITOR [2]', 562, 202);
+
+  // 3) RIGHT: NIGHTSTAND PHONE (dims toward black mirror!)
+  const litAlpha = Math.max(0.06, G.phoneLit / 100);
+  ctx.fillStyle = `rgba(36, 48, 70, ${litAlpha.toFixed(2)})`;
+  ctx.strokeStyle = (G.phoneThreat.active || G.phoneLit < 30) ? '#e50914' : '#f2efe9';
+  ctx.lineWidth = (G.phoneThreat.active || G.phoneLit < 30) ? 5 : 3;
+  ctx.fillRect(940, 280, 175, 285); ctx.strokeRect(940, 280, 175, 285);
+  // Green camera dot when phoneThreat active!
+  if(G.phoneThreat.active){
+    ctx.fillStyle = '#22c55e'; ctx.shadowColor = '#22c55e'; ctx.shadowBlur = 16;
+    ctx.beginPath(); ctx.arc(1092, 304, 8, 0, Math.PI * 2); ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#ff6b72'; ctx.font = '600 14px "IBM Plex Mono", monospace';
+    ctx.fillText('90°N · CAM ON!', 964, 425);
+  }else{
+    ctx.fillStyle = '#f2efe9'; ctx.font = '600 15px "IBM Plex Mono", monospace';
+    ctx.fillText(`SCREEN ${Math.round(G.phoneLit)}%`, 974, 425);
+  }
+  ctx.fillStyle = '#f2efe9'; ctx.font = '600 16px "IBM Plex Mono", monospace';
+  ctx.fillText('PHONE [3]', 984, 262);
+
+  // 4) CEILING CORNER BREACH (HOLD BREATH!)
+  if(G.ceilingThreat.active){
+    const drop = 40 + G.ceilingThreat.progress * 110;
+    ctx.fillStyle = '#030304'; ctx.beginPath(); ctx.arc(640, drop, 70, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#e50914'; ctx.shadowColor = '#e50914'; ctx.shadowBlur = 24;
+    ctx.beginPath(); ctx.arc(618, drop + 8, 9, 0, Math.PI * 2); ctx.arc(662, drop + 8, 9, 0, Math.PI * 2); ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#f5c518'; ctx.font = '700 22px "IBM Plex Mono", monospace';
+    ctx.fillText(G.holdingBreath ? 'HOLDING BREATH... STAY STILL' : 'HOLD [SPACE] — DO NOT BREATHE!', 435, 130);
+  }
+
+  // Holding breath darkened tunnel-vision vignette
+  if(G.holdingBreath){
+    const grad = ctx.createRadialGradient(640, 360, 140, 640, 360, 640);
+    grad.addColorStop(0, 'rgba(0,0,0,0)');
+    grad.addColorStop(1, 'rgba(0,0,0,0.82)');
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, 1280, 720);
+  }
+
+  ctx.restore();
+}
+
+function tickGame(ts){
+  const dt = Math.min(0.1, (ts - G.lastTs) / 1000);
+  G.lastTs = ts;
+  updateSimulation(dt);
+  drawRoomCanvas();
+  rafId = requestAnimationFrame(tickGame);
+}
+function startGameLoop(){
+  pauseGameLoop();
+  G.lastTs = performance.now();
+  rafId = requestAnimationFrame(tickGame);
+}
+function pauseGameLoop(){
+  if(rafId){ cancelAnimationFrame(rafId); rafId = null; }
+}
+
+// Downloadable Survival Card PNG
+document.getElementById('downloadCardBtn').addEventListener('click', () => {
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 600;
+  const g = c.getContext('2d');
+  g.fillStyle = '#050505'; g.fillRect(0, 0, 1080, 600);
+  g.strokeStyle = '#e50914'; g.lineWidth = 6; g.strokeRect(24, 24, 1032, 552);
+  g.fillStyle = '#e50914'; g.font = '900 30px sans-serif';
+  g.fillText('THE UNKEPT RULES · THE KEYHOLE SHIFT', 64, 96);
+  g.fillStyle = '#f2efe9'; g.font = '900 62px sans-serif';
+  g.fillText(G.won ? 'SURVIVED UNTIL 6:00 AM' : 'CONTAINMENT BREACH', 64, 195);
+  g.fillStyle = '#f5c518'; g.font = '600 28px monospace';
+  g.fillText(`${G.night.code}: ${G.night.name.toUpperCase()}`, 64, 275);
+  g.fillStyle = '#d6d1cb'; g.font = '500 24px monospace';
+  g.fillText(`THREATS REPELLED: ${G.repelled}   |   TIME LASTED: ${Math.floor(G.elapsed)}s`, 64, 335);
+  if(!G.won && G.deathCause){ g.fillStyle = '#ff6b72'; g.fillText(G.deathCause.slice(0, 58), 64, 395); }
+  g.fillStyle = '#8d8884'; g.font = '600 22px monospace';
+  g.fillText('youtube.com/@theunkeptrules  ·  RULE 8: SUBSCRIBE BEFORE 3 AM.', 64, 520);
+  const a = document.createElement('a');
+  a.download = `unkept-rules-${G.won ? 'survived' : 'breach'}.png`;
+  a.href = c.toDataURL('image/png'); a.click();
+  showToast('Survival Card PNG downloaded!');
+});
+
+window.onload = () => {
+  resizeGameCanvas();
+  renderNightMenu();
+  if(location.hash === '#play') setView('play');
+  else drawRoomCanvas();
+};
+})();
+</script>
+</body>
+</html>

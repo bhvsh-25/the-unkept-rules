@@ -923,9 +923,10 @@ async function syncYouTubeFeed(manual = false){
   badge.classList.remove('live'); badge.textContent = '● Syncing YouTube...';
   try{
     let fetched = null;
-    if(location.protocol.startsWith('http') && location.hostname.includes('netlify')){
+    if(location.protocol.startsWith('http')){
       try{
-        const nr = await fetch('/.netlify/functions/videos', { cache:'no-store' });
+        const feedUrl = manual ? `/.netlify/functions/videos?fresh=1&t=${Date.now()}` : '/.netlify/functions/videos';
+        const nr = await fetch(feedUrl);
         if(nr.ok){ const nj = await nr.json(); if(Array.isArray(nj.videos) && nj.videos.length) fetched = nj.videos; }
       }catch(e){}
     }
